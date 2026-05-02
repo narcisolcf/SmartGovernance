@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────
+   SmartGovernance · Estilos globais
+   Mantém o reset do Tailwind e adiciona apenas o que é
+   estritamente global. Tudo o mais vive em utilities.
+   ───────────────────────────────────────────────────── */
+
+@layer base {
+  html, body, #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-midnight font-sans text-ink antialiased;
+    /* Suporta safe-area do iPhone */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Tipografia da marca */
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Esconde scrollbar mas mantém scroll funcional */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.2);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.4);
+  }
+}
+
+@layer utilities {
+  /* Texto com gradiente da marca (ciano → violeta) */
+  .text-gradient-brand {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, #22D3EE, #A78BFA);
+  }
+
+  /* Container para safe-area horizontal */
+  .safe-x {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
